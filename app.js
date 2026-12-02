@@ -75,7 +75,7 @@ function show(v) {
     document
         .querySelectorAll("nav button")
         .forEach((b) => b.classList.toggle("on", b.dataset.go === v));
-    if (v === "feed" || v === "occasions") render();
+    if (v === "feed" || v === "posts") render();
     if (v === "backup") storage();
     scrollTo(0, 0);
 }
@@ -127,7 +127,26 @@ function card(p) {
             render();
         }
     };
-    acts.append(sh, del);
+    const edit = h("button", "link", "Edit");
+    edit.onclick = async () => {
+    const title = prompt("Title", p.title);
+    if (title === null) return;
+    const date = prompt("Date (YYYY-MM-DD)", p.date);
+    if (date === null) return;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || isNaN(new Date(date))) {
+        return toast("Date must look like 2026-10-14");
+    }
+    const caption = prompt("Caption", p.caption || "");
+    if (caption === null) return;
+    await putPost({
+        ...p,
+        title: title.trim().slice(0, 80) || p.title,
+        date,
+        caption: caption.trim().slice(0, 500),
+    });
+    render();
+    };
+    acts.append(sh, edit, del);
     info.append(acts);
     a.append(f, info);
     return a;
@@ -149,14 +168,14 @@ async function render() {
         ? posts.length + (posts.length === 1 ? " post" : " posts")
         : "";
     const feed = $("#feed"),
-        occ = $("#occasions");
+        post = $("#posts");
     feed.replaceChildren();
-    occ.replaceChildren();
+    post.replaceChildren();
     if (!posts.length) {
         const m =
             "No posts yet. Make one under New post, or import one from your partner under Back up.";
         feed.append(h("p", "empty", m));
-        occ.append(h("p", "empty", m));
+        post.append(h("p", "empty", m));
         return;
     }
     posts.forEach((p) => feed.append(card(p)));
@@ -166,9 +185,9 @@ async function render() {
         const y = p.date.slice(0, 4);
         if (y !== yr) {
             yr = y;
-            occ.append(h("h2", "year", y));
+            post.append(h("h2", "year", y));
             g = h("div", "grid");
-            occ.append(g);
+            post.append(g);
         }
         const t = h("button", "tile"),
             i = h("img");

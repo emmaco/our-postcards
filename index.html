@@ -19,7 +19,7 @@
     </header>
     <main>
       <section id="feed" data-v></section>
-      <section id="occasions" data-v hidden></section>
+      <section id="posts" data-v hidden></section>
       <section id="new" data-v hidden>
         <form id="form">
           <label class="pick"
@@ -38,7 +38,7 @@
             <button type="button" class="link del" id="remove">Remove</button>
           </div>
           <label
-            >Occasion<input
+            >Title<input
               id="title"
               required
               maxlength="80"
@@ -75,7 +75,7 @@
     </main>
     <nav>
       <button data-go="feed" class="on">Feed</button>
-      <button data-go="occasions">Occasions</button>
+      <button data-go="posts">Posts</button>
       <button data-go="new">New post</button>
       <button data-go="backup">Back up</button>
     </nav>

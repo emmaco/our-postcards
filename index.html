@@ -253,6 +253,10 @@
         object-fit: cover;
         border-radius: 6px;
       }
+      .thumbs img.sel {
+        outline: 3px solid var(--accent);
+        outline-offset: -3px;
+      }
       .note {
         color: var(--muted);
         font-size: 0.9rem;
@@ -343,6 +347,11 @@
             /><span>Choose up to 10 photos</span></label
           >
           <div id="preview" class="thumbs"></div>
+          <div id="pctl" class="acts" hidden>
+            <button type="button" class="link" id="earlier">&larr; Earlier</button>
+            <button type="button" class="link" id="later">Later &rarr;</button>
+            <button type="button" class="link del" id="remove">Remove</button>
+          </div>
           <label
             >Occasion<input
               id="title"
@@ -578,29 +587,47 @@
       $("#date").value = today();
       $("#files").onchange = (e) => {
         picked = [...e.target.files].slice(0, MAX);
+        sel = -1;
         if (e.target.files.length > MAX)
           toast("Only the first " + MAX + " photos are kept");
         drawPreview();
       };
-      let previewUrls = [];
+      let previewUrls = [],
+        sel = -1;
       function drawPreview() {
         previewUrls.forEach(URL.revokeObjectURL);
         previewUrls = [];
+        if (sel >= picked.length) sel = -1;
         const pv = $("#preview");
         pv.replaceChildren();
         picked.forEach((f, i) => {
-          const im = h("img"),
+          const im = h("img", i === sel ? "sel" : ""),
             u = URL.createObjectURL(f);
           previewUrls.push(u);
           im.src = u;
-          im.alt = "Remove photo " + (i + 1);
+          im.alt = "Photo " + (i + 1);
           im.onclick = () => {
-            picked.splice(i, 1);
+            sel = i === sel ? -1 : i;
             drawPreview();
           };
           pv.append(im);
         });
+        $("#pctl").hidden = sel < 0;
       }
+      function movePhoto(d) {
+        const j = sel + d;
+        if (sel < 0 || j < 0 || j >= picked.length) return;
+        [picked[sel], picked[j]] = [picked[j], picked[sel]];
+        sel = j;
+        drawPreview();
+      }
+      $("#earlier").onclick = () => movePhoto(-1);
+      $("#later").onclick = () => movePhoto(1);
+      $("#remove").onclick = () => {
+        picked.splice(sel, 1);
+        sel = -1;
+        drawPreview();
+      };
       async function resize(file) {
         const bm = await createImageBitmap(file, {
           imageOrientation: "from-image",

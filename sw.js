@@ -4,6 +4,8 @@ const CACHE_NAME = 'postcards-v1';
 const CACHE_URLS = [
   './',
   'index.html',
+  'styles.css',
+  'app.js',
   'manifest.webmanifest',
   'icon-192.png',
   'icon-512.png',

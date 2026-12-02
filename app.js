@@ -1,5 +1,5 @@
 const $ = (s) => document.querySelector(s);
-const MAX = 10;
+const MAX = 12;
 const today = () => new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD in local time
 const DATA_IMG = /^data:image\/(jpeg|png|webp);base64,/;
 const valid = (p) =>

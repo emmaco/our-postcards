@@ -90,6 +90,8 @@ main {
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
+    align-items: center;
+    background: var(--bg);
 }
 
 .strip::-webkit-scrollbar {
@@ -99,10 +101,10 @@ main {
 .strip img {
     flex: 0 0 100%;
     width: 100%;
-    aspect-ratio: 4/5;
-    object-fit: cover;
+    object-fit: contain;
     scroll-snap-align: center;
     display: block;
+    max-height: 75vh;
 }
 
 .n {

@@ -1,36 +1,52 @@
+const CACHE_NAME = 'postcards-v1';
+
+// Files that make up the app. Paths are relative so they work in a subfolder.
+const CACHE_URLS = [
+  './',
+  'index.html',
+  'manifest.webmanifest',
+  'icon-192.png',
+  'icon-512.png',
+];
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches
-      .open(C)
-      .then((cache) => cache.addAll(A))
-      .then(() => self.skipWaiting()),
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(CACHE_URLS))
+      .then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches
-      .keys()
+    caches.keys()
       .then((keys) =>
         Promise.all(
-          keys
-            .filter((key) => key !== C)
-            .map((key) => caches.delete(key)),
-        ),
+          keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
+        )
       )
-      .then(() => clients.claim()),
+      .then(() => self.clients.claim())
   );
 });
 
-self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
-  e.respondWith(
-    fetch(e.request)
+// Network first, so updates appear; fall back to the cache when offline.
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  event.respondWith(
+    fetch(event.request)
       .then((response) => {
-        const copy = response.clone();
-        caches.open(C).then((cache) => cache.put(e.request, copy));
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        }
         return response;
       })
-      .catch(() => caches.match(e.request, { ignoreSearch: true })),
+      .catch(() =>
+        caches.match(event.request, { ignoreSearch: true }).then(
+          (cached) =>
+            cached ||
+            (event.request.mode === 'navigate' ? caches.match('index.html') : undefined)
+        )
+      )
   );
 });

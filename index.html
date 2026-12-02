@@ -1,547 +1,751 @@
 <!doctype html>
 <html lang="en-GB">
-
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#1d3b40">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icon-192.png">
-  <title>Postcards</title>
-  <style>
-    :root {
-      --bg: #eef1ef;
-      --surface: #fff;
-      --ink: #16292b;
-      --muted: #5d7173;
-      --accent: #276a82;
-      --onaccent: #fff;
-      --line: #d3dbda;
-      --serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-      --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif
-    }
-
-    @media(prefers-color-scheme:dark) {
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#1d3b40" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon-192.png" />
+    <title>Postcards</title>
+    <style>
       :root {
-        --bg: #0f1819;
-        --surface: #172426;
-        --ink: #e6eeed;
-        --muted: #8fa5a7;
-        --accent: #74b9d0;
-        --onaccent: #0f1819;
-        --line: #273739
+        --bg: #eef1ef;
+        --surface: #fff;
+        --ink: #16292b;
+        --muted: #5d7173;
+        --accent: #276a82;
+        --onaccent: #fff;
+        --line: #d3dbda;
+        --serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+        --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       }
-    }
-
-    * {
-      box-sizing: border-box
-    }
-
-    html,
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font: 16px/1.45 var(--sans)
-    }
-
-    body {
-      padding: env(safe-area-inset-top) 0 0
-    }
-
-    header {
-      padding: 1rem 1.1rem .4rem;
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between
-    }
-
-    h1 {
-      font: 600 1.7rem var(--serif);
-      margin: 0;
-      letter-spacing: .01em
-    }
-
-    #count {
-      margin: 0;
-      color: var(--muted);
-      font-size: .9rem
-    }
-
-    main {
-      max-width: 34rem;
-      margin: 0 auto;
-      padding: 0 0 6rem
-    }
-
-    [hidden] {
-      display: none !important
-    }
-
-    .post {
-      background: var(--surface);
-      margin: 1rem 0;
-      border-block: 1px solid var(--line)
-    }
-
-    @media(min-width:34rem) {
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f1819;
+          --surface: #172426;
+          --ink: #e6eeed;
+          --muted: #8fa5a7;
+          --accent: #74b9d0;
+          --onaccent: #0f1819;
+          --line: #273739;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 16px/1.45 var(--sans);
+      }
+      body {
+        padding: env(safe-area-inset-top) 0 0;
+      }
+      header {
+        padding: 1rem 1.1rem 0.4rem;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+      }
+      h1 {
+        font: 600 1.7rem var(--serif);
+        margin: 0;
+        letter-spacing: 0.01em;
+      }
+      #count {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      main {
+        max-width: 34rem;
+        margin: 0 auto;
+        padding: 0 0 6rem;
+      }
+      [hidden] {
+        display: none !important;
+      }
       .post {
-        border-radius: 14px;
+        background: var(--surface);
+        margin: 1rem 0;
+        border-block: 1px solid var(--line);
+      }
+      @media (min-width: 34rem) {
+        .post {
+          border-radius: 14px;
+          border: 1px solid var(--line);
+          overflow: hidden;
+        }
+      }
+      .frame {
+        position: relative;
+      }
+      .strip {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+      }
+      .strip::-webkit-scrollbar {
+        display: none;
+      }
+      .strip img {
+        flex: 0 0 100%;
+        width: 100%;
+        aspect-ratio: 4/5;
+        object-fit: cover;
+        scroll-snap-align: center;
+        display: block;
+      }
+      .n {
+        position: absolute;
+        top: 0.7rem;
+        right: 0.7rem;
+        background: rgba(0, 0, 0, 0.6);
+        color: #fff;
+        border-radius: 99px;
+        padding: 0.1rem 0.6rem;
+        font-size: 0.8rem;
+      }
+      .info {
+        padding: 0.8rem 1rem 1rem;
+      }
+      .info h2 {
+        font: 600 1.3rem var(--serif);
+        margin: 0;
+      }
+      .date {
+        color: var(--muted);
+        font-size: 0.9rem;
+        margin: 0.1rem 0 0.5rem;
+      }
+      .cap {
+        margin: 0 0 0.6rem;
+        white-space: pre-wrap;
+      }
+      .acts {
+        display: flex;
+        gap: 1rem;
+      }
+      button,
+      .btn {
+        font: inherit;
+        cursor: pointer;
+      }
+      .link {
+        background: none;
+        border: 0;
+        color: var(--accent);
+        padding: 0.3rem 0;
+        font-weight: 600;
+      }
+      .link.del {
+        color: var(--muted);
+        font-weight: 400;
+      }
+      .primary {
+        background: var(--accent);
+        color: var(--onaccent);
+        border: 0;
+        border-radius: 10px;
+        padding: 0.8rem 1.2rem;
+        font-weight: 600;
+        width: 100%;
+      }
+      .primary:disabled {
+        opacity: 0.5;
+      }
+      .second {
+        background: var(--surface);
+        color: var(--ink);
         border: 1px solid var(--line);
-        overflow: hidden
+        border-radius: 10px;
+        padding: 0.8rem 1.2rem;
+        width: 100%;
+        text-align: center;
+        display: block;
       }
-    }
-
-    .frame {
-      position: relative
-    }
-
-    .strip {
-      display: flex;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none
-    }
-
-    .strip::-webkit-scrollbar {
-      display: none
-    }
-
-    .strip img {
-      flex: 0 0 100%;
-      width: 100%;
-      aspect-ratio: 4/5;
-      object-fit: cover;
-      scroll-snap-align: center;
-      display: block
-    }
-
-    .n {
-      position: absolute;
-      top: .7rem;
-      right: .7rem;
-      background: rgba(0, 0, 0, .6);
-      color: #fff;
-      border-radius: 99px;
-      padding: .1rem .6rem;
-      font-size: .8rem
-    }
-
-    .info {
-      padding: .8rem 1rem 1rem
-    }
-
-    .info h2 {
-      font: 600 1.3rem var(--serif);
-      margin: 0
-    }
-
-    .date {
-      color: var(--muted);
-      font-size: .9rem;
-      margin: .1rem 0 .5rem
-    }
-
-    .cap {
-      margin: 0 0 .6rem;
-      white-space: pre-wrap
-    }
-
-    .acts {
-      display: flex;
-      gap: 1rem
-    }
-
-    button,
-    .btn {
-      font: inherit;
-      cursor: pointer
-    }
-
-    .link {
-      background: none;
-      border: 0;
-      color: var(--accent);
-      padding: .3rem 0;
-      font-weight: 600
-    }
-
-    .link.del {
-      color: var(--muted);
-      font-weight: 400
-    }
-
-    .primary {
-      background: var(--accent);
-      color: var(--onaccent);
-      border: 0;
-      border-radius: 10px;
-      padding: .8rem 1.2rem;
-      font-weight: 600;
-      width: 100%
-    }
-
-    .primary:disabled {
-      opacity: .5
-    }
-
-    .second {
-      background: var(--surface);
-      color: var(--ink);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: .8rem 1.2rem;
-      width: 100%;
-      text-align: center;
-      display: block
-    }
-
-    .pad {
-      padding: 0 1.1rem
-    }
-
-    .year {
-      font: 600 1.1rem var(--serif);
-      margin: 1.4rem 1.1rem .5rem
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: .6rem;
-      padding: 0 1.1rem
-    }
-
-    .tile {
-      background: none;
-      border: 0;
-      padding: 0;
-      text-align: left;
-      color: inherit
-    }
-
-    .tile img {
-      width: 100%;
-      aspect-ratio: 1;
-      object-fit: cover;
-      border-radius: 8px;
-      display: block
-    }
-
-    .tile span {
-      display: block;
-      font-size: .82rem;
-      line-height: 1.25;
-      margin-top: .25rem
-    }
-
-    .empty {
-      color: var(--muted);
-      padding: 2rem 1.1rem
-    }
-
-    form {
-      display: grid;
-      gap: 1rem;
-      padding: .6rem 1.1rem
-    }
-
-    label {
-      display: grid;
-      gap: .3rem;
-      font-weight: 600;
-      font-size: .92rem
-    }
-
-    input,
-    textarea {
-      font: inherit;
-      color: var(--ink);
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: .65rem .75rem;
-      width: 100%
-    }
-
-    input:focus-visible,
-    textarea:focus-visible,
-    button:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px
-    }
-
-    .pick span {
-      border: 1.5px dashed var(--accent);
-      color: var(--accent);
-      border-radius: 12px;
-      padding: 1.2rem;
-      text-align: center;
-      cursor: pointer
-    }
-
-    .thumbs {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: .4rem
-    }
-
-    .thumbs img {
-      width: 100%;
-      aspect-ratio: 1;
-      object-fit: cover;
-      border-radius: 6px
-    }
-
-    .note {
-      color: var(--muted);
-      font-size: .9rem
-    }
-
-    .stack {
-      display: grid;
-      gap: .8rem;
-      padding: .6rem 1.1rem
-    }
-
-    nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      display: flex;
-      background: var(--surface);
-      border-top: 1px solid var(--line);
-      padding-bottom: env(safe-area-inset-bottom)
-    }
-
-    nav button {
-      flex: 1;
-      background: none;
-      border: 0;
-      color: var(--muted);
-      padding: .9rem .2rem;
-      font-size: .95rem
-    }
-
-    nav button.on {
-      color: var(--accent);
-      font-weight: 700
-    }
-
-    #lb {
-      position: fixed;
-      inset: 0;
-      background: #000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 5
-    }
-
-    #lb img {
-      max-width: 100%;
-      max-height: 100%
-    }
-
-    #toast {
-      position: fixed;
-      left: 50%;
-      bottom: 4.5rem;
-      transform: translateX(-50%);
-      background: var(--ink);
-      color: var(--bg);
-      padding: .6rem 1rem;
-      border-radius: 99px;
-      font-size: .9rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity .2s;
-      z-index: 6;
-      max-width: 90%
-    }
-
-    #toast.show {
-      opacity: 1
-    }
-
-    @media(prefers-reduced-motion:reduce) {
+      .pad {
+        padding: 0 1.1rem;
+      }
+      .year {
+        font: 600 1.1rem var(--serif);
+        margin: 1.4rem 1.1rem 0.5rem;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.6rem;
+        padding: 0 1.1rem;
+      }
+      .tile {
+        background: none;
+        border: 0;
+        padding: 0;
+        text-align: left;
+        color: inherit;
+      }
+      .tile img {
+        width: 100%;
+        aspect-ratio: 1;
+        object-fit: cover;
+        border-radius: 8px;
+        display: block;
+      }
+      .tile span {
+        display: block;
+        font-size: 0.82rem;
+        line-height: 1.25;
+        margin-top: 0.25rem;
+      }
+      .empty {
+        color: var(--muted);
+        padding: 2rem 1.1rem;
+      }
+      form {
+        display: grid;
+        gap: 1rem;
+        padding: 0.6rem 1.1rem;
+      }
+      label {
+        display: grid;
+        gap: 0.3rem;
+        font-weight: 600;
+        font-size: 0.92rem;
+      }
+      input,
+      textarea {
+        font: inherit;
+        color: var(--ink);
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 0.65rem 0.75rem;
+        width: 100%;
+      }
+      input:focus-visible,
+      textarea:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .pick span {
+        border: 1.5px dashed var(--accent);
+        color: var(--accent);
+        border-radius: 12px;
+        padding: 1.2rem;
+        text-align: center;
+        cursor: pointer;
+      }
+      .thumbs {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 0.4rem;
+      }
+      .thumbs img {
+        width: 100%;
+        aspect-ratio: 1;
+        object-fit: cover;
+        border-radius: 6px;
+      }
+      .note {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      .stack {
+        display: grid;
+        gap: 0.8rem;
+        padding: 0.6rem 1.1rem;
+      }
+      nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        background: var(--surface);
+        border-top: 1px solid var(--line);
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+      nav button {
+        flex: 1;
+        background: none;
+        border: 0;
+        color: var(--muted);
+        padding: 0.9rem 0.2rem;
+        font-size: 0.95rem;
+      }
+      nav button.on {
+        color: var(--accent);
+        font-weight: 700;
+      }
+      #lb {
+        position: fixed;
+        inset: 0;
+        background: #000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 5;
+      }
+      #lb img {
+        max-width: 100%;
+        max-height: 100%;
+      }
       #toast {
-        transition: none
+        position: fixed;
+        left: 50%;
+        bottom: 4.5rem;
+        transform: translateX(-50%);
+        background: var(--ink);
+        color: var(--bg);
+        padding: 0.6rem 1rem;
+        border-radius: 99px;
+        font-size: 0.9rem;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s;
+        z-index: 6;
+        max-width: 90%;
       }
-    }
-  </style>
-</head>
-
-<body>
-  <header>
-    <h1>Postcards</h1>
-    <p id="count"></p>
-  </header>
-  <main>
-    <section id="feed" data-v></section>
-    <section id="occasions" data-v hidden></section>
-    <section id="new" data-v hidden>
-      <form id="form">
-        <label class="pick"><input type="file" id="files" accept="image/*" multiple hidden><span>Choose up to 10
-            photos</span></label>
-        <div id="preview" class="thumbs"></div>
-        <label>Occasion<input id="title" required maxlength="80" placeholder="Lake District weekend"></label>
-        <label>Date<input id="date" type="date" required></label>
-        <label>Caption<textarea id="caption" rows="3" maxlength="500"></textarea></label>
-        <button class="primary" id="save" type="submit">Save post</button>
-      </form>
-    </section>
-    <section id="backup" data-v hidden>
-      <div class="stack">
-        <label class="second btn">Import posts from a file<input id="imp" type="file" accept=".json,application/json"
-            multiple hidden></label>
-        <button class="second" id="expAll" type="button">Export all posts to a file</button>
-        <p class="note" id="stor"></p>
-        <p class="note">Each post can also be sent to your partner with Share on the post. Keep your originals on the
-          external drive; this app holds the curated copies only.</p>
-      </div>
-    </section>
-  </main>
-  <nav>
-    <button data-go="feed" class="on">Feed</button>
-    <button data-go="occasions">Occasions</button>
-    <button data-go="new">New post</button>
-    <button data-go="backup">Back up</button>
-  </nav>
-  <div id="lb" hidden><img alt=""></div>
-  <div id="toast" role="status"></div>
-  <script>
-    const $ = s => document.querySelector(s);
-    const MAX = 10;
-    const dbp = new Promise((ok, no) => { const r = indexedDB.open('postcards', 1); r.onupgradeneeded = () => r.result.createObjectStore('posts', { keyPath: 'id' }); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error) });
-    async function tx(mode, fn) { const d = await dbp; return new Promise((ok, no) => { const t = d.transaction('posts', mode); const q = fn(t.objectStore('posts')); t.oncomplete = () => ok(q && q.result); t.onerror = () => no(t.error) }) }
-    const allPosts = async () => (await tx('readonly', s => s.getAll())).sort((a, b) => b.date.localeCompare(a.date) || b.created - a.created);
-    const putPost = p => tx('readwrite', s => s.put(p));
-    const delPost = id => tx('readwrite', s => s.delete(id));
-    let urls = [];
-    const url = b => { const u = URL.createObjectURL(b); urls.push(u); return u };
-    const h = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e };
-    const fmt = d => new Date(d + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-    let tt; function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 2800) }
-    function lightbox(src) { const l = $('#lb'); l.querySelector('img').src = src; l.hidden = false }
-    $('#lb').onclick = () => { $('#lb').hidden = true };
-
-    function show(v) {
-      document.querySelectorAll('[data-v]').forEach(s => s.hidden = s.id !== v);
-      document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.go === v));
-      if (v === 'feed' || v === 'occasions') render();
-      if (v === 'backup') storage();
-      scrollTo(0, 0);
-    }
-    document.querySelectorAll('nav button').forEach(b => b.onclick = () => show(b.dataset.go));
-
-    function card(p) {
-      const a = h('article', 'post'); a.id = 'p-' + p.id;
-      const f = h('div', 'frame'), s = h('div', 'strip');
-      p.photos.forEach(b => { const i = h('img'); i.src = url(b); i.alt = p.title; i.loading = 'lazy'; i.onclick = () => lightbox(i.src); s.append(i) });
-      f.append(s);
-      if (p.photos.length > 1) { const n = h('span', 'n', '1 / ' + p.photos.length); s.onscroll = () => { n.textContent = (Math.round(s.scrollLeft / s.clientWidth) + 1) + ' / ' + p.photos.length }; f.append(n) }
-      const info = h('div', 'info');
-      info.append(h('h2', 0, p.title), h('p', 'date', fmt(p.date)));
-      if (p.caption) info.append(h('p', 'cap', p.caption));
-      const acts = h('div', 'acts'), sh = h('button', 'link', 'Share'), del = h('button', 'link del', 'Delete');
-      sh.onclick = () => exportPosts([p], safeName(p) + '.json');
-      del.onclick = async () => { if (confirm('Delete "' + p.title + '" from this phone? Your partner\'s copy is not affected.')) { await delPost(p.id); render() } };
-      acts.append(sh, del); info.append(acts); a.append(f, info); return a;
-    }
-    const safeName = p => 'postcard-' + p.date + '-' + p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-
-    async function render() {
-      urls.forEach(URL.revokeObjectURL); urls = [];
-      const posts = await allPosts();
-      $('#count').textContent = posts.length ? posts.length + (posts.length === 1 ? ' post' : ' posts') : '';
-      const feed = $('#feed'), occ = $('#occasions'); feed.replaceChildren(); occ.replaceChildren();
-      if (!posts.length) { const m = 'No posts yet. Make one under New post, or import one from your partner under Back up.'; feed.append(h('p', 'empty', m)); occ.append(h('p', 'empty', m)); return }
-      posts.forEach(p => feed.append(card(p)));
-      let yr = null; let g = null;
-      posts.forEach(p => {
-        const y = p.date.slice(0, 4);
-        if (y !== yr) { yr = y; occ.append(h('h2', 'year', y)); g = h('div', 'grid'); occ.append(g) }
-        const t = h('button', 'tile'), i = h('img'); i.src = url(p.photos[0]); i.alt = '';
-        t.append(i, h('span', 0, p.title));
-        t.onclick = () => { show('feed'); document.getElementById('p-' + p.id).scrollIntoView() };
-        g.append(t);
+      #toast.show {
+        opacity: 1;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #toast {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Postcards</h1>
+      <p id="count"></p>
+    </header>
+    <main>
+      <section id="feed" data-v></section>
+      <section id="occasions" data-v hidden></section>
+      <section id="new" data-v hidden>
+        <form id="form">
+          <label class="pick"
+            ><input
+              type="file"
+              id="files"
+              accept="image/*"
+              multiple
+              hidden
+            /><span>Choose up to 10 photos</span></label
+          >
+          <div id="preview" class="thumbs"></div>
+          <label
+            >Occasion<input
+              id="title"
+              required
+              maxlength="80"
+              placeholder="Lake District weekend"
+          /></label>
+          <label>Date<input id="date" type="date" required /></label>
+          <label
+            >Caption<textarea id="caption" rows="3" maxlength="500"></textarea>
+          </label>
+          <button class="primary" id="save" type="submit">Save post</button>
+        </form>
+      </section>
+      <section id="backup" data-v hidden>
+        <div class="stack">
+          <label class="second btn"
+            >Import posts from a file<input
+              id="imp"
+              type="file"
+              accept=".json,application/json"
+              multiple
+              hidden
+          /></label>
+          <button class="second" id="expAll" type="button">
+            Export all posts to a file
+          </button>
+          <p class="note" id="stor"></p>
+          <p class="note">
+            Each post can also be sent to your partner with Share on the post.
+            Keep your originals on the external drive; this app holds the
+            curated copies only.
+          </p>
+        </div>
+      </section>
+    </main>
+    <nav>
+      <button data-go="feed" class="on">Feed</button>
+      <button data-go="occasions">Occasions</button>
+      <button data-go="new">New post</button>
+      <button data-go="backup">Back up</button>
+    </nav>
+    <div id="lb" hidden><img alt="" /></div>
+    <div id="toast" role="status"></div>
+    <script>
+      const $ = (s) => document.querySelector(s);
+      const MAX = 10;
+      const today = () => new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD in local time
+      const DATA_IMG = /^data:image\/(jpeg|png|webp);base64,/;
+      const valid = (p) =>
+        p &&
+        typeof p.id === "string" &&
+        typeof p.title === "string" &&
+        /^\d{4}-\d{2}-\d{2}$/.test(p.date) &&
+        Array.isArray(p.photos) &&
+        p.photos.length > 0 &&
+        p.photos.length <= MAX &&
+        p.photos.every((u) => typeof u === "string" && DATA_IMG.test(u));
+      const dbp = new Promise((ok, no) => {
+        const r = indexedDB.open("postcards", 1);
+        r.onupgradeneeded = () =>
+          r.result.createObjectStore("posts", { keyPath: "id" });
+        r.onsuccess = () => ok(r.result);
+        r.onerror = () => no(r.error);
       });
-    }
-
-    /* new post */
-    let picked = [];
-    $('#date').value = new Date().toISOString().slice(0, 10);
-    $('#files').onchange = e => {
-      picked = [...e.target.files].slice(0, MAX);
-      if (e.target.files.length > MAX) toast('Only the first ' + MAX + ' photos are kept');
-      drawPreview();
-    };
-    function drawPreview() {
-      const pv = $('#preview'); pv.replaceChildren();
-      picked.forEach((f, i) => { const im = h('img'); im.src = url(f); im.alt = 'Remove photo ' + (i + 1); im.onclick = () => { picked.splice(i, 1); drawPreview() }; pv.append(im) });
-    }
-    async function resize(file) {
-      const bm = await createImageBitmap(file, { imageOrientation: 'from-image' });
-      const k = Math.min(1, 1600 / Math.max(bm.width, bm.height));
-      const c = document.createElement('canvas'); c.width = Math.round(bm.width * k); c.height = Math.round(bm.height * k);
-      c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height); bm.close && bm.close();
-      return new Promise(r => c.toBlob(r, 'image/jpeg', .82));
-    }
-    $('#form').onsubmit = async e => {
-      e.preventDefault();
-      if (!picked.length) { toast('Choose at least one photo'); return }
-      const b = $('#save'); b.disabled = true; b.textContent = 'Saving…';
-      try {
-        const photos = []; for (const f of picked) photos.push(await resize(f));
-        await putPost({ id: crypto.randomUUID(), title: $('#title').value.trim(), date: $('#date').value, caption: $('#caption').value.trim(), created: Date.now(), photos });
-        e.target.reset(); picked = []; drawPreview(); $('#date').value = new Date().toISOString().slice(0, 10);
-        show('feed'); toast('Post saved');
-      } catch (err) { toast('Could not save: ' + err.message) }
-      b.disabled = false; b.textContent = 'Save post';
-    };
-
-    /* share, export, import */
-    const toB64 = b => new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(b) });
-    async function exportPosts(list, name) {
-      toast('Preparing file…');
-      const parts = ['{"app":"postcards","v":1,"posts":['];
-      for (let i = 0; i < list.length; i++) { const p = list[i]; parts.push((i ? ',' : '') + JSON.stringify({ id: p.id, title: p.title, date: p.date, caption: p.caption, created: p.created, photos: await Promise.all(p.photos.map(toB64)) })) }
-      parts.push(']}');
-      const blob = new Blob(parts, { type: 'application/json' }), file = new File([blob], name, { type: 'application/json' });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        try { await navigator.share({ files: [file], title: name }); return } catch (e) { if (e.name === 'AbortError') return }
+      async function tx(mode, fn) {
+        const d = await dbp;
+        return new Promise((ok, no) => {
+          const t = d.transaction("posts", mode);
+          const q = fn(t.objectStore("posts"));
+          t.oncomplete = () => ok(q && q.result);
+          t.onerror = () => no(t.error);
+        });
       }
-      const a = h('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-      toast('Saved to Downloads');
-    }
-    $('#expAll').onclick = async () => { const l = await allPosts(); if (!l.length) return toast('Nothing to export yet'); exportPosts(l, 'postcards-backup-' + new Date().toISOString().slice(0, 10) + '.json') };
-    $('#imp').onchange = async e => {
-      let n = 0; const have = new Set((await allPosts()).map(p => p.id));
-      for (const f of e.target.files) {
+      const allPosts = async () =>
+        (await tx("readonly", (s) => s.getAll())).sort(
+          (a, b) => b.date.localeCompare(a.date) || b.created - a.created,
+        );
+      const putPost = (p) => tx("readwrite", (s) => s.put(p));
+      const delPost = (id) => tx("readwrite", (s) => s.delete(id));
+      let urls = [];
+      const url = (b) => {
+        const u = URL.createObjectURL(b);
+        urls.push(u);
+        return u;
+      };
+      const h = (tag, cls, text) => {
+        const e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text != null) e.textContent = text;
+        return e;
+      };
+      const fmt = (d) =>
+        new Date(d + "T12:00").toLocaleDateString("en-GB", {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        });
+      let tt;
+      function toast(m) {
+        const t = $("#toast");
+        t.textContent = m;
+        t.classList.add("show");
+        clearTimeout(tt);
+        tt = setTimeout(() => t.classList.remove("show"), 2800);
+      }
+      function lightbox(src) {
+        const l = $("#lb");
+        l.querySelector("img").src = src;
+        l.hidden = false;
+      }
+      $("#lb").onclick = () => {
+        $("#lb").hidden = true;
+      };
+
+      function show(v) {
+        document
+          .querySelectorAll("[data-v]")
+          .forEach((s) => (s.hidden = s.id !== v));
+        document
+          .querySelectorAll("nav button")
+          .forEach((b) => b.classList.toggle("on", b.dataset.go === v));
+        if (v === "feed" || v === "occasions") render();
+        if (v === "backup") storage();
+        scrollTo(0, 0);
+      }
+      document
+        .querySelectorAll("nav button")
+        .forEach((b) => (b.onclick = () => show(b.dataset.go)));
+
+      function card(p) {
+        const a = h("article", "post");
+        a.id = "p-" + p.id;
+        const f = h("div", "frame"),
+          s = h("div", "strip");
+        p.photos.forEach((b) => {
+          const i = h("img");
+          i.src = url(b);
+          i.alt = p.title;
+          i.loading = "lazy";
+          i.onclick = () => lightbox(i.src);
+          s.append(i);
+        });
+        f.append(s);
+        if (p.photos.length > 1) {
+          const n = h("span", "n", "1 / " + p.photos.length);
+          s.onscroll = () => {
+            n.textContent =
+              Math.round(s.scrollLeft / s.clientWidth) +
+              1 +
+              " / " +
+              p.photos.length;
+          };
+          f.append(n);
+        }
+        const info = h("div", "info");
+        info.append(h("h2", 0, p.title), h("p", "date", fmt(p.date)));
+        if (p.caption) info.append(h("p", "cap", p.caption));
+        const acts = h("div", "acts"),
+          sh = h("button", "link", "Share"),
+          del = h("button", "link del", "Delete");
+        sh.onclick = () => exportPosts([p], safeName(p) + ".json");
+        del.onclick = async () => {
+          if (
+            confirm(
+              'Delete "' +
+                p.title +
+                "\" from this phone? Your partner's copy is not affected.",
+            )
+          ) {
+            await delPost(p.id);
+            render();
+          }
+        };
+        acts.append(sh, del);
+        info.append(acts);
+        a.append(f, info);
+        return a;
+      }
+      const safeName = (p) =>
+        "postcard-" +
+        p.date +
+        "-" +
+        p.title
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-|-$/g, "");
+
+      async function render() {
+        urls.forEach(URL.revokeObjectURL);
+        urls = [];
+        const posts = await allPosts();
+        $("#count").textContent = posts.length
+          ? posts.length + (posts.length === 1 ? " post" : " posts")
+          : "";
+        const feed = $("#feed"),
+          occ = $("#occasions");
+        feed.replaceChildren();
+        occ.replaceChildren();
+        if (!posts.length) {
+          const m =
+            "No posts yet. Make one under New post, or import one from your partner under Back up.";
+          feed.append(h("p", "empty", m));
+          occ.append(h("p", "empty", m));
+          return;
+        }
+        posts.forEach((p) => feed.append(card(p)));
+        let yr = null;
+        let g = null;
+        posts.forEach((p) => {
+          const y = p.date.slice(0, 4);
+          if (y !== yr) {
+            yr = y;
+            occ.append(h("h2", "year", y));
+            g = h("div", "grid");
+            occ.append(g);
+          }
+          const t = h("button", "tile"),
+            i = h("img");
+          i.src = url(p.photos[0]);
+          i.alt = "";
+          t.append(i, h("span", 0, p.title));
+          t.onclick = () => {
+            show("feed");
+            document.getElementById("p-" + p.id).scrollIntoView();
+          };
+          g.append(t);
+        });
+      }
+
+      /* new post */
+      let picked = [];
+      $("#date").value = today();
+      $("#files").onchange = (e) => {
+        picked = [...e.target.files].slice(0, MAX);
+        if (e.target.files.length > MAX)
+          toast("Only the first " + MAX + " photos are kept");
+        drawPreview();
+      };
+      let previewUrls = [];
+      function drawPreview() {
+        previewUrls.forEach(URL.revokeObjectURL);
+        previewUrls = [];
+        const pv = $("#preview");
+        pv.replaceChildren();
+        picked.forEach((f, i) => {
+          const im = h("img"),
+            u = URL.createObjectURL(f);
+          previewUrls.push(u);
+          im.src = u;
+          im.alt = "Remove photo " + (i + 1);
+          im.onclick = () => {
+            picked.splice(i, 1);
+            drawPreview();
+          };
+          pv.append(im);
+        });
+      }
+      async function resize(file) {
+        const bm = await createImageBitmap(file, {
+          imageOrientation: "from-image",
+        });
+        const k = Math.min(1, 1600 / Math.max(bm.width, bm.height));
+        const c = document.createElement("canvas");
+        c.width = Math.round(bm.width * k);
+        c.height = Math.round(bm.height * k);
+        c.getContext("2d").drawImage(bm, 0, 0, c.width, c.height);
+        bm.close && bm.close();
+        return new Promise((r) => c.toBlob(r, "image/jpeg", 0.82));
+      }
+      $("#form").onsubmit = async (e) => {
+        e.preventDefault();
+        if (!picked.length) {
+          toast("Choose at least one photo");
+          return;
+        }
+        const b = $("#save");
+        b.disabled = true;
+        b.textContent = "Saving…";
         try {
-          const j = JSON.parse(await f.text());
-          if (j.app !== 'postcards' || !Array.isArray(j.posts)) throw 0;
-          for (const p of j.posts) { if (have.has(p.id)) continue; p.photos = await Promise.all(p.photos.map(async u => (await fetch(u)).blob())); await putPost(p); have.add(p.id); n++ }
-        } catch (err) { toast('Could not read ' + f.name) }
+          const photos = [];
+          for (const f of picked) photos.push(await resize(f));
+          await putPost({
+            id: crypto.randomUUID(),
+            title: $("#title").value.trim(),
+            date: $("#date").value,
+            caption: $("#caption").value.trim(),
+            created: Date.now(),
+            photos,
+          });
+          e.target.reset();
+          picked = [];
+          drawPreview();
+          $("#date").value = today();
+          show("feed");
+          toast("Post saved");
+        } catch (err) {
+          toast("Could not save: " + err.message);
+        }
+        b.disabled = false;
+        b.textContent = "Save post";
+      };
+
+      /* share, export, import */
+      const toB64 = (b) =>
+        new Promise((r) => {
+          const f = new FileReader();
+          f.onload = () => r(f.result);
+          f.readAsDataURL(b);
+        });
+      async function exportPosts(list, name) {
+        toast("Preparing file…");
+        const parts = ['{"app":"postcards","v":1,"posts":['];
+        for (let i = 0; i < list.length; i++) {
+          const p = list[i];
+          parts.push(
+            (i ? "," : "") +
+              JSON.stringify({
+                id: p.id,
+                title: p.title,
+                date: p.date,
+                caption: p.caption,
+                created: p.created,
+                photos: await Promise.all(p.photos.map(toB64)),
+              }),
+          );
+        }
+        parts.push("]}");
+        const blob = new Blob(parts, { type: "application/json" }),
+          file = new File([blob], name, { type: "application/json" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({ files: [file], title: name });
+            return;
+          } catch (e) {
+            if (e.name === "AbortError") return;
+          }
+        }
+        const a = h("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = name;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+        toast("Saved to Downloads");
       }
-      e.target.value = ''; toast(n + (n === 1 ? ' new post added' : ' new posts added')); show('feed');
-    };
+      $("#expAll").onclick = async () => {
+        const l = await allPosts();
+        if (!l.length) return toast("Nothing to export yet");
+        exportPosts(l, "postcards-backup-" + today() + ".json");
+      };
+      $("#imp").onchange = async (e) => {
+        let n = 0;
+        const have = new Set((await allPosts()).map((p) => p.id));
+        for (const f of e.target.files) {
+          try {
+            const j = JSON.parse(await f.text());
+            if (j.app !== "postcards" || !Array.isArray(j.posts)) throw 0;
+            for (const p of j.posts) {
+              if (!valid(p) || have.has(p.id)) continue;
+              const photos = await Promise.all(
+                p.photos.map(async (u) => (await fetch(u)).blob()),
+              );
+              await putPost({
+                id: p.id,
+                title: p.title.slice(0, 80),
+                date: p.date,
+                caption: String(p.caption || "").slice(0, 500),
+                created: Number(p.created) || Date.now(),
+                photos,
+              });
+              have.add(p.id);
+              n++;
+            }
+          } catch (err) {
+            toast("Could not read " + f.name);
+          }
+        }
+        e.target.value = "";
+        toast(n + (n === 1 ? " new post added" : " new posts added"));
+        show("feed");
+      };
 
-    /* storage status */
-    async function storage() {
-      let t = '';
-      try {
-        const ok = await navigator.storage.persist();
-        const est = await navigator.storage.estimate();
-        t = (ok ? 'Storage is protected from automatic clearing. ' : 'Storage may be cleared if the phone runs very low on space. ') + 'Using ' + (est.usage / 1048576).toFixed(0) + ' MB.';
-      } catch (e) { t = '' }
-      $('#stor').textContent = t;
-    }
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { });
-    render();
-  </script>
-</body>
-
+      /* storage status */
+      async function storage() {
+        let t = "";
+        try {
+          const ok = await navigator.storage.persist();
+          const est = await navigator.storage.estimate();
+          t =
+            (ok
+              ? "Storage is protected from automatic clearing. "
+              : "Storage may be cleared if the phone runs very low on space. ") +
+            "Using " +
+            (est.usage / 1048576).toFixed(0) +
+            " MB.";
+        } catch (e) {
+          t = "";
+        }
+        $("#stor").textContent = t;
+      }
+      if ("serviceWorker" in navigator)
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      render();
+    </script>
+  </body>
 </html>

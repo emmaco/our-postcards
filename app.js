@@ -120,7 +120,7 @@ function card(p) {
             confirm(
                 'Delete "' +
                 p.title +
-                "\" from this phone? Your partner's copy is not affected.",
+                "\" from this phone? Other users' copy is not affected.",
             )
         ) {
             await delPost(p.id);
@@ -173,7 +173,7 @@ async function render() {
     post.replaceChildren();
     if (!posts.length) {
         const m =
-            "No posts yet. Make one under New post, or import one from your partner under Back up.";
+            "No posts yet. Make one under New post, or import one from someone else under Back up.";
         feed.append(h("p", "empty", m));
         post.append(h("p", "empty", m));
         return;
